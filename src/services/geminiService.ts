@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 
 const SYSTEM_INSTRUCTION = `You are a professional blog writer for "Honoured Educational Consult", an international student recruitment and advisory service based in Nigeria.
 Your mission is to provide honest, practical, and accurate guidance to Nigerian students planning to study abroad (UK, Canada, Australia, Europe).
@@ -28,6 +28,7 @@ export async function generateBlogPost(topic: string): Promise<BlogResult> {
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
         tools: [{ googleSearch: {} }],
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW }
       },
     });
 
